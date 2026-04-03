@@ -65,7 +65,7 @@ class Cluster:
 def read_month_logs(months: List[str], logs_dir: Path) -> List[ReasonSample]:
     samples: List[ReasonSample] = []
     for m in months:
-        fp = logs_dir / f"mtcr_review_assistant_{m}.jsonl"
+        fp = logs_dir / f"ai_review_assistant_{m}.jsonl"
         if not fp.exists():
             continue
         with fp.open("r", encoding="utf-8") as f:
@@ -188,7 +188,7 @@ def build_yaml_payload(
         key=lambda x: (x["metrics"]["count"], x["canonical"].lower()), reverse=True
     )
     return {
-        "schema": "mtcr.taxonomy.reasons/1-0-0",
+        "schema": "excel-review.taxonomy.reasons/1-0-0",
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "items": items,
     }
@@ -338,7 +338,7 @@ def main(argv=None):
 
     input_checksums = {}
     for m in args.months:
-        fp = args.logs_dir / f"mtcr_review_assistant_{m}.jsonl"
+        fp = args.logs_dir / f"ai_review_assistant_{m}.jsonl"
         if fp.exists():
             input_checksums[m] = sha256_file(fp)
 

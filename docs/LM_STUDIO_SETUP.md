@@ -52,7 +52,7 @@ This will:
 - Load data from Quality Review sheet
 - Process each row through the LLM
 - Generate AI suggestions
-- Save results to `out/mtcr_ai_demo.csv`
+- Save results to `out/ai_review_demo.csv`
 
 ---
 

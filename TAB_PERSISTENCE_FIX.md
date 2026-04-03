@@ -108,8 +108,8 @@ elif st.session_state.current_tab == 2:
 **Template Project:**
 - `src/ui/excel_review_app.py` - Added tab persistence logic
 
-**MTCR Project:**
-- `src/ui/mtcr_app.py` - Added tab persistence logic
+**Enterprise Project:**
+- `src/ui/excel_review_app.py` - Added tab persistence logic
 
 ### Key Changes
 
@@ -304,7 +304,7 @@ elif st.session_state.current_tab == 2:
 
 ### Both Workspaces Updated
 - [x] Template project (public)
-- [x] MTCR project (internal)
+- [x] Enterprise project
 
 ### All Tests Passing
 - [x] Language toggle preserves tab selection
@@ -355,6 +355,5 @@ This significantly improves the user experience and makes the bilingual interfac
 
 **Author:** Navid Broumandfar  
 **Role:** AI Agent & Cognitive Systems Architect  
-**Department:** Service Analytics  
 **Date:** December 2, 2025
 

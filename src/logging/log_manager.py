@@ -222,8 +222,8 @@ def log_integrity_check(
 
 def compose_monthly_summary(month: str, sparklen: int) -> Dict[str, Any]:
     """month = 'YYYYMM' (e.g., '202510')."""
-    inf_pat = os.path.join(LOG_DIR, f"mtcr_review_assistant_{month}.jsonl")
-    wrt_pat = os.path.join(LOG_DIR, "mtcr_writer.jsonl")  # adjust if rotated monthly
+    inf_pat = os.path.join(LOG_DIR, f"ai_review_assistant_{month}.jsonl")
+    wrt_pat = os.path.join(LOG_DIR, "excel_writer.jsonl")  # adjust if rotated monthly
 
     df_inf, inf_int = summarize_inference_logs(inf_pat)
     df_wrt, wrt_int = summarize_writer_logs(wrt_pat)

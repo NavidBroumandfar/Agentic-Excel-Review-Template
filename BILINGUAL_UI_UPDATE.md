@@ -8,7 +8,7 @@
 
 ## 🌍 What Changed
 
-Both Streamlit UIs (MTCR and Template) have been updated with:
+Both Streamlit UIs have been updated with:
 
 ### ✅ **English as Default Language**
 - The app now opens in **English** by default
@@ -107,8 +107,8 @@ st.metric(label=t["total_rows"], value=f"{kpis['total_rows']:,}")
 - **Default:** English
 - **Changes:** Complete rewrite with global translations
 
-### MTCR_Agentic_Automation
-- **File:** `src/ui/mtcr_app.py`  
+### Excel Review Automation Project
+- **File:** `src/ui/excel_review_app.py`
 - **Lines:** ~2,800 lines (fully translated)
 - **Default:** English
 - **Changes:** Complete rewrite with global translations
@@ -166,10 +166,10 @@ cd "C:\path\to\AGENTIC-EXCEL-REVIEW-TEMPLATE"
 streamlit run src/ui/excel_review_app.py
 ```
 
-**MTCR (Internal):**
+**Enterprise Project:**
 ```bash
-cd "C:\path\to\MTCR_Agentic_Automation"
-streamlit run src/ui/mtcr_app.py
+cd "C:\path\to\agentic-excel-review"
+streamlit run src/ui/excel_review_app.py
 ```
 
 ### Step 2: Verify Default Language
@@ -346,7 +346,7 @@ Both UIs have been verified for:
 | **Total Lines Updated** | ~5,600 (both files) |
 | **Languages Supported** | English, French |
 | **Default Language** | English |
-| **Files Modified** | 2 (mtcr_app.py, excel_review_app.py) |
+| **Files Modified** | 2 |
 | **Linter Errors** | 0 |
 | **Test Status** | ✅ Passed |
 
@@ -368,6 +368,5 @@ The Streamlit UIs for both workspaces now feature:
 
 **Author:** Navid Broumandfar  
 **Role:** AI Agent & Cognitive Systems Architect  
-**Department:** Service Analytics  
 **Date:** December 2, 2025
 

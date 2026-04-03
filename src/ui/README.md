@@ -232,8 +232,7 @@ src/ui/
 ## Support
 
 **Created by:** Navid Broumandfar  
-**Role:** Author, AI Agent & Cognitive Systems Architect  
-**Department:** Service Analytics
+**Role:** Author, AI Agent & Cognitive Systems Architect
 
 For issues or questions, refer to the main project documentation.
 

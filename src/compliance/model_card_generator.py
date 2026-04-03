@@ -46,7 +46,7 @@ def collect_metadata() -> Dict[str, Any]:
         "src/utils/sop_indexer.py",
         "src/utils/taxonomy_manager.py",
         "src/ai/review_assistant.py",
-        "src/excel/mtcr_writer.py",
+        "src/excel/excel_writer.py",
         "src/logging/log_manager.py",
     ]
 

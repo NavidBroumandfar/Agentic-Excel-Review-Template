@@ -339,7 +339,7 @@ print("=" * 60)
 print("ANALYZING DEMO RESULTS")
 print("=" * 60)
 
-output_path = Path(result.get("output_path", "out/mtcr_ai_demo.csv"))
+output_path = Path(result.get("output_path", "out/ai_review_demo.csv"))
 
 if not output_path.exists():
     print(f"❌ Error: Output file not found at {output_path}")

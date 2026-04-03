@@ -88,21 +88,19 @@ def get_rag_context(message: str, sop_indexer: SOPIndexer = None) -> str:
         return ""
 
     # Check if message is Review-related
-    mtcr_keywords = [
-        "mtcr",
+    review_keywords = [
         "sop",
-        "SOP-EXAMPLE",
         "quality review",
         "reason for correction",
-        "complaint",
         "correction",
         "standardized",
         "site review",
-        "technical",
+        "review process",
+        "excel review",
     ]
     message_lower = message.lower()
 
-    if not any(keyword in message_lower for keyword in mtcr_keywords):
+    if not any(keyword in message_lower for keyword in review_keywords):
         return ""
 
     try:

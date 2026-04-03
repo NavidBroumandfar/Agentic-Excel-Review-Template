@@ -1,5 +1,5 @@
 # ⚠️ Compliance Notice:
-# Assistive mode only. Do NOT overwrite validated Excel or CRM data.
+# Assistive mode only. Do NOT overwrite validated Excel data.
 # Outputs saved as new files in /data/outputs/ and /logs/.
 # Each export includes QA reviewer, timestamp, and checksum reference.
 
@@ -106,7 +106,7 @@ class CorrectionTracker:
 
     def _load_ai_outputs(self, month: str) -> pd.DataFrame:
         """Load AI outputs from logs for the specified month."""
-        log_pattern = f"logs/mtcr_review_assistant_{month}.jsonl"
+        log_pattern = f"logs/ai_review_assistant_{month}.jsonl"
 
         if not os.path.exists(log_pattern):
             logger.warning(f"No AI logs found for month {month}")

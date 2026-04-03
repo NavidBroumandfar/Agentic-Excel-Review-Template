@@ -1,6 +1,6 @@
 # ⚠️ Compliance Notice:
 # Assistive mode only. This module prepares draft HTML emails and logs QA metadata.
-# It must NOT send emails or alter validated Excel/TWD/Tableau assets.
+# It must NOT send emails or alter validated Excel/reporting assets.
 # New outputs go under /outputs/publication and /logs/.
 from __future__ import annotations
 import argparse, hashlib, json, os, sys, textwrap, glob
