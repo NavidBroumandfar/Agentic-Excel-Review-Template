@@ -502,8 +502,8 @@ These features are planned for future updates:
 **System Design & Development:**
 - **Creator:** Navid Broumandfar
 - **Role:** Author, AI Agent & Cognitive Systems Architect
-- **Department:** Service Analytics, CHP
-- **Organization:** bioMérieux
+- **Department:** Service Analytics
+- **Organization:** Enterprise
 
 **UI Module:** M11 - Streamlit UI  
 **Version:** 1.0.0  

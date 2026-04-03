@@ -355,6 +355,6 @@ This significantly improves the user experience and makes the bilingual interfac
 
 **Author:** Navid Broumandfar  
 **Role:** AI Agent & Cognitive Systems Architect  
-**Department:** Service Analytics, CHP, bioMérieux  
+**Department:** Service Analytics  
 **Date:** December 2, 2025
 

@@ -162,13 +162,13 @@ TRANSLATIONS = {
 
 **Template (Public):**
 ```bash
-cd "C:\Users\91002917\OneDrive - bioMerieux\Bureau\bMx\AI\AGENTIC-EXCEL-REVIEW-TEMPLATE"
+cd "C:\path\to\AGENTIC-EXCEL-REVIEW-TEMPLATE"
 streamlit run src/ui/excel_review_app.py
 ```
 
 **MTCR (Internal):**
 ```bash
-cd "C:\Users\91002917\OneDrive - bioMerieux\Bureau\bMx\AI\MTCR_Agentic_Automation"
+cd "C:\path\to\MTCR_Agentic_Automation"
 streamlit run src/ui/mtcr_app.py
 ```
 
@@ -368,6 +368,6 @@ The Streamlit UIs for both workspaces now feature:
 
 **Author:** Navid Broumandfar  
 **Role:** AI Agent & Cognitive Systems Architect  
-**Department:** Service Analytics, CHP, bioMérieux  
+**Department:** Service Analytics  
 **Date:** December 2, 2025
 

@@ -233,7 +233,7 @@ src/ui/
 
 **Created by:** Navid Broumandfar  
 **Role:** Author, AI Agent & Cognitive Systems Architect  
-**Department:** Service Analytics, CHP, bioMérieux
+**Department:** Service Analytics
 
 For issues or questions, refer to the main project documentation.
 
