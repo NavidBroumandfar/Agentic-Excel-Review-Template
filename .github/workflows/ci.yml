@@ -29,6 +29,9 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests
 
+      - name: Run offline demo smoke
+        run: python src/run_excel_review_demo.py --n 5 --offline-demo
+
       - name: Compile Python sources
         run: python -m compileall -q src app scripts Agentic_Excel_Review_Demo.py
 

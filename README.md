@@ -1,5 +1,7 @@
 # Agentic Excel Review Template
 
+![CI](https://github.com/NavidBroumandfar/Agentic-Excel-Review-Template/actions/workflows/ci.yml/badge.svg)
+
 A local-first template for adding AI-assisted review to Excel workflows. It reads synthetic or user-provided workbooks safely, produces `AI_*` suggestions in new outputs, supports deterministic offline demos, and can optionally use local LM Studio inference and local RAG over SOP-like documents.
 
 ## Author
@@ -20,6 +22,15 @@ python src/run_excel_review_demo.py --n 5 --offline-demo
 ```
 
 That path runs without LM Studio, RAG packages, cloud APIs, or private data. It reads the synthetic sample workbook and writes deterministic demo suggestions to `out/excel_review_demo.csv`.
+
+For the visual path:
+
+```bash
+pip install -r requirements-core.txt -r requirements-ui.txt
+streamlit run src/ui/excel_review_app.py
+```
+
+Open the Overview tab and click **Run offline demo** to see `AI_*` suggestions in the UI without LM Studio.
 
 ## What This Project Is
 
@@ -77,11 +88,14 @@ This template is ideal for:
 
 ### 💬 Streamlit UI (Module 11)
 - Interactive web interface for reviewing results
-- Chat with your Excel data using local LLM
+- One-click offline demo analysis without LM Studio
+- Chat with your Excel data using local LLM when LM Studio is running
 - KPI dashboard and visualization
 - Zero-write mode for safety
 
 ### UI Preview
+
+The UI supports a no-model path: launch Streamlit, click **Run offline demo**, and inspect generated `AI_*` columns.
 
 ![Streamlit overview desktop](docs/assets/ui-overview.png)
 
@@ -176,17 +190,25 @@ python src/run_excel_review_demo.py --n 5 --offline-demo
 
 This uses only synthetic sample data and deterministic rule-based `AI_*` suggestions. It is the recommended first check after cloning.
 
-**Option B: Python Script**
+**Option B: Offline Streamlit Demo**
+```bash
+pip install -r requirements-core.txt -r requirements-ui.txt
+streamlit run src/ui/excel_review_app.py
+```
+
+Then click **Run offline demo** in the Overview tab. This uses the same deterministic synthetic suggestion path as the CLI.
+
+**Option C: Python Script**
 ```bash
 python Agentic_Excel_Review_Demo.py
 ```
 
-**Option C: Jupyter Notebook**
+**Option D: Jupyter Notebook**
 ```bash
 jupyter notebook Agentic_Excel_Review_Demo.ipynb
 ```
 
-**Option D: Streamlit UI**
+**Option E: Streamlit UI With LM Studio**
 ```bash
 # Windows
 run_ui.bat
@@ -195,7 +217,7 @@ run_ui.bat
 bash run_ui.sh
 ```
 
-**Option E: Command Line With LM Studio**
+**Option F: Command Line With LM Studio**
 ```bash
 python src/run_excel_review_demo.py --n 10
 ```

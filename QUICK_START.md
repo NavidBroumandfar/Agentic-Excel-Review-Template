@@ -48,6 +48,14 @@ python src/run_excel_review_demo.py --n 5 --offline-demo
 
 This creates deterministic synthetic `AI_*` suggestions in `out/excel_review_demo.csv` without LM Studio, RAG, network calls, or private data.
 
+### **7. Run the offline Streamlit demo:**
+```bash
+pip install -r requirements-ui.txt
+streamlit run src/ui/excel_review_app.py
+```
+
+Open the Overview tab and click **Run offline demo**. You should see generated `AI_*` columns in the analysis results table without starting LM Studio.
+
 ---
 
 ## 🤖 **Full Demo (With LM Studio)**
@@ -137,7 +145,8 @@ streamlit run src/ui/excel_review_app.py
 1. **📊 Overview Tab:**
    - Real-time KPIs (total rows, comments, reviewers)
    - Interactive data preview
-   - On-demand AI analysis (5-50 rows)
+   - One-click offline demo analysis (5-50 rows) without LM Studio
+   - Optional LM Studio analysis for local model inference
    - Top AI suggestions visualization
    - Export to CSV
 
@@ -165,7 +174,7 @@ streamlit run src/ui/excel_review_app.py
   ```bash
   pip install -r requirements-core.txt -r requirements-ui.txt
   ```
-- LM Studio running (for chat and AI analysis features)
+- LM Studio running only for chat and LM Studio analysis mode
 - Properly configured `config.json`
 
 The UI will open automatically in your browser at `http://localhost:8501`

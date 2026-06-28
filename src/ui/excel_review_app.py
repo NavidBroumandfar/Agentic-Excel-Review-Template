@@ -28,7 +28,7 @@ if str(project_root) not in sys.path:
 from src.utils.config_loader import load_config, Config
 from src.excel.excel_reader import read_review_sheet
 from src.utils.lmstudio_chat import send_message, get_lm_studio_url
-from src.ai.review_assistant import ReviewAssistant
+from src.ui.analysis_runner import analyze_review_rows
 
 
 # ============================================================================
@@ -68,15 +68,23 @@ TRANSLATIONS = {
         "ai_data_analysis": "🤖 AI Data Analysis",
         "ai_analysis_info": """**Automatic AI Analysis:**
 - Select the number of rows to analyze (minimum 5)
-- AI will generate standardized reason suggestions for each row
+- Choose offline demo mode for deterministic suggestions without LM Studio, or LM Studio mode for local model inference
+- AI_ columns will be generated for each selected row
 - AI_ columns will be added and displayed below
 - Results can be exported to CSV in the `out/` folder
 """,
+        "analysis_mode": "Analysis mode",
+        "analysis_mode_help": "Offline demo works without LM Studio or RAG. LM Studio mode uses the local model endpoint.",
+        "offline_demo_mode": "Offline demo",
+        "lm_studio_mode": "LM Studio",
+        "offline_demo_info": "Offline demo mode uses deterministic synthetic rules on the sample workbook. It does not call LM Studio, RAG, network services, or external APIs.",
         "rows_to_analyze": "Number of rows to analyze",
         "rows_to_analyze_help": "Select between 5 and 50 rows (or maximum available)",
         "launch_analysis": "🚀 Launch AI Analysis",
+        "run_offline_demo": "Run offline demo",
         "analysis_error": "⚠️ Please select at least 5 rows to analyze.",
         "initializing_assistant": "🔧 Initializing AI assistant...",
+        "initializing_offline_demo": "Preparing deterministic offline suggestions...",
         "analyzing_row": "📊 Analyzing: row {current}/{total}...",
         "analysis_complete": "✅ Analysis completed successfully!",
         "rows_analyzed": "✅ {total} rows analyzed successfully!",
@@ -335,15 +343,23 @@ Please verify that:
         "ai_data_analysis": "🤖 Analyse IA des données",
         "ai_analysis_info": """**Analyse automatique avec IA:**
 - Sélectionnez le nombre de lignes à analyser (minimum 5)
-- L'IA générera des suggestions de raison standardisée pour chaque ligne
+- Choisissez le mode démo hors ligne pour des suggestions déterministes sans LM Studio, ou le mode LM Studio pour l'inférence locale
+- Les colonnes AI_ seront générées pour chaque ligne sélectionnée
 - Les colonnes AI_ seront ajoutées et affichées ci-dessous
 - Les résultats peuvent être exportés en CSV dans le dossier `out/`
 """,
+        "analysis_mode": "Mode d'analyse",
+        "analysis_mode_help": "La démo hors ligne fonctionne sans LM Studio ni RAG. Le mode LM Studio utilise le endpoint local du modèle.",
+        "offline_demo_mode": "Démo hors ligne",
+        "lm_studio_mode": "LM Studio",
+        "offline_demo_info": "Le mode démo hors ligne utilise des règles synthétiques déterministes sur le workbook d'exemple. Il n'appelle pas LM Studio, RAG, services réseau, ni API externe.",
         "rows_to_analyze": "Nombre de lignes à analyser",
         "rows_to_analyze_help": "Sélectionnez entre 5 et 50 lignes (ou le maximum disponible)",
         "launch_analysis": "🚀 Lancer l'analyse IA",
+        "run_offline_demo": "Lancer la démo hors ligne",
         "analysis_error": "⚠️ Veuillez sélectionner au moins 5 lignes à analyser.",
         "initializing_assistant": "🔧 Initialisation de l'assistant IA...",
+        "initializing_offline_demo": "Préparation des suggestions déterministes hors ligne...",
         "analyzing_row": "📊 Analyse en cours: ligne {current}/{total}...",
         "analysis_complete": "✅ Analyse terminée avec succès!",
         "rows_analyzed": "✅ {total} lignes analysées avec succès!",
@@ -1335,6 +1351,20 @@ def main():
         col1, col2 = st.columns([2, 3])
 
         with col1:
+            analysis_mode = st.radio(
+                t["analysis_mode"],
+                options=["offline_demo", "lm_studio"],
+                format_func=lambda value: (
+                    t["offline_demo_mode"]
+                    if value == "offline_demo"
+                    else t["lm_studio_mode"]
+                ),
+                horizontal=True,
+                help=t["analysis_mode_help"],
+            )
+            if analysis_mode == "offline_demo":
+                st.caption(t["offline_demo_info"])
+
             num_rows = st.number_input(
                 t["rows_to_analyze"],
                 min_value=5,
@@ -1347,7 +1377,11 @@ def main():
         with col2:
             st.markdown("<br>", unsafe_allow_html=True)  # Spacer
             analyze_button = st.button(
-                t["launch_analysis"],
+                (
+                    t["run_offline_demo"]
+                    if analysis_mode == "offline_demo"
+                    else t["launch_analysis"]
+                ),
                 type="primary",
                 width="stretch",
             )
@@ -1365,50 +1399,34 @@ def main():
             else:
                 # Get sample rows
                 df_sample = df.head(num_rows).copy()
+                total_rows = len(df_sample)
+                st.session_state.analysis_results = None
+                st.session_state.analyzed_df = None
 
                 # Initialize progress
                 progress_bar = st.progress(0)
                 status_text = st.empty()
 
                 try:
-                    # Initialize Review Assistant
-                    status_text.text(t["initializing_assistant"])
-                    review_assistant = ReviewAssistant(
-                        lm_studio_url=get_lm_studio_url(),
-                        sop_index_dir="data/embeddings",
+                    offline_demo = analysis_mode == "offline_demo"
+                    status_text.text(
+                        t["initializing_offline_demo"]
+                        if offline_demo
+                        else t["initializing_assistant"]
                     )
 
-                    # Process each row
-                    ai_results = []
-                    total_rows = len(df_sample)
+                    def update_analysis_progress(current: int, total: int) -> None:
+                        status_text.text(
+                            t["analyzing_row"].format(current=current, total=total)
+                        )
+                        progress_bar.progress(current / total)
 
-                    for idx, (row_idx, row) in enumerate(df_sample.iterrows()):
-                        status_text.text(t["analyzing_row"].format(current=idx + 1, total=total_rows))
-                        progress_bar.progress((idx + 1) / total_rows)
-
-                        # Infer reason for this row
-                        result = review_assistant.infer_reason(row)
-                        ai_results.append(result)
-
-                    # Create DataFrame with AI results
-                    ai_df = pd.DataFrame(ai_results, index=df_sample.index)
-
-                    # Map column names to standard format
-                    column_mapping = {
-                        "AI_reason": "AI_ReasonSuggestion",
-                        "AI_confidence": "AI_Confidence",
-                        "AI_comment_standardized": "AI_CommentStandardized",
-                        "AI_rationale_short": "AI_RationaleShort",
-                        "AI_model_version": "AI_ModelVersion",
-                    }
-
-                    for old_col, new_col in column_mapping.items():
-                        if old_col in ai_df.columns:
-                            ai_df[new_col] = ai_df[old_col]
-                            ai_df = ai_df.drop(columns=[old_col])
-
-                    # Combine original data with AI columns
-                    df_with_ai = pd.concat([df_sample, ai_df], axis=1)
+                    df_with_ai, ai_df = analyze_review_rows(
+                        df_sample,
+                        offline_demo=offline_demo,
+                        lm_studio_url=get_lm_studio_url(),
+                        progress_callback=update_analysis_progress,
+                    )
 
                     # Store in session state
                     st.session_state.analysis_results = ai_df
@@ -1421,6 +1439,8 @@ def main():
                 except Exception as e:
                     progress_bar.empty()
                     status_text.empty()
+                    st.session_state.analysis_results = None
+                    st.session_state.analyzed_df = None
                     st.error(t["analysis_error_detail"].format(error=str(e)))
 
         # Display analysis results if available
