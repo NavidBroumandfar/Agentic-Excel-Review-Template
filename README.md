@@ -1,25 +1,36 @@
 # Agentic Excel Review Template
 
-A modular agentic AI pipeline that reviews rows in an Excel workbook using RAG + local LLMs, with safe read-only behavior and full logging. This is a generic, open-source template demonstrating how to build an AI-assisted review process for any validated Excel-based workflow.
+A local-first template for adding AI-assisted review to Excel workflows. It reads synthetic or user-provided workbooks safely, produces `AI_*` suggestions in new outputs, supports deterministic offline demos, and can optionally use local LM Studio inference and local RAG over SOP-like documents.
 
 ## Author
 
 **Navid Broumandfar**  
 *AI Systems & Cognitive Automation Architect | Applied AI Engineer | Data Science MSc*
 
-This system demonstrates production-grade architecture for agentic AI workflows with local LLM integration, RAG, and compliance-focused design.
+This repository is a reusable public template, not a SaaS product and not a production validation package. It is intended to show the shape of a safer Excel AI review workflow: read-only ingestion, optional local model calls, optional local retrieval, explicit output columns, backups for writer paths, and JSONL audit logs.
 
 ---
 
-## 🎯 What This Project Is
+## What You Can Verify In 60 Seconds
 
-This is a **modular agentic AI pipeline** designed for Excel-based review processes. It demonstrates:
+```bash
+pip install -r requirements-core.txt
+python scripts/create_sample_workbook.py
+python src/run_excel_review_demo.py --n 5 --offline-demo
+```
+
+That path runs without LM Studio, RAG packages, cloud APIs, or private data. It reads the synthetic sample workbook and writes deterministic demo suggestions to `out/excel_review_demo.csv`.
+
+## What This Project Is
+
+This is a **modular agentic AI review template** designed for Excel-based review processes. It demonstrates:
 
 - **Safe, read-only Excel ingestion** with automatic header detection
-- **RAG (Retrieval-Augmented Generation)** over SOP-like documents  
-- **Local LLM integration** via LM Studio (no cloud dependencies)
+- **Deterministic offline demo mode** for clone-and-run demos and CI
+- **Optional RAG (Retrieval-Augmented Generation)** over SOP-like documents
+- **Optional local LLM integration** via LM Studio
 - **Agentic orchestration** with step-by-step logging
-- **Compliance-focused design**: All AI outputs go to new `AI_*` columns, never modifying validated cells
+- **Audit-oriented output discipline**: AI outputs go to new `AI_*` columns/files, never overwriting validated cells in reader paths
 
 ### Use Cases
 
@@ -40,8 +51,9 @@ This template is ideal for:
 - Zero modification of source files
 
 ### 🤖 AI Review Assistant (Module 2)
-- RAG-based context retrieval from local document corpus
-- LM Studio integration for local inference
+- Deterministic offline demo suggestions for CI and public demos
+- Optional RAG-based context retrieval from local document corpus
+- Optional LM Studio integration for local inference
 - Structured output: suggested actions, confidence scores, rationale
 - JSONL logging for full audit trail
 
@@ -118,8 +130,8 @@ src/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/agentic-excel-review-template.git
-   cd agentic-excel-review-template
+   git clone https://github.com/NavidBroumandfar/Agentic-Excel-Review-Template.git
+   cd Agentic-Excel-Review-Template
    ```
 
 2. **Install dependencies**
@@ -157,17 +169,24 @@ src/
 
 ### Run the Demo
 
-**Option A: Python Script**
+**Option A: Offline CLI Demo (no LM Studio or RAG required)**
+```bash
+python src/run_excel_review_demo.py --n 5 --offline-demo
+```
+
+This uses only synthetic sample data and deterministic rule-based `AI_*` suggestions. It is the recommended first check after cloning.
+
+**Option B: Python Script**
 ```bash
 python Agentic_Excel_Review_Demo.py
 ```
 
-**Option B: Jupyter Notebook**
+**Option C: Jupyter Notebook**
 ```bash
 jupyter notebook Agentic_Excel_Review_Demo.ipynb
 ```
 
-**Option C: Streamlit UI**
+**Option D: Streamlit UI**
 ```bash
 # Windows
 run_ui.bat
@@ -176,16 +195,16 @@ run_ui.bat
 bash run_ui.sh
 ```
 
-**Option D: Command Line**
+**Option E: Command Line With LM Studio**
 ```bash
 python src/run_excel_review_demo.py --n 10
 ```
 
 This will:
-- Test LM Studio connection
+- Test LM Studio connection unless `--offline-demo` is used
 - Load sample rows from your Excel file
-- Retrieve relevant context from SOP documents
-- Call the local LLM for analysis
+- Retrieve relevant context from SOP documents when optional RAG is installed and configured
+- Call the local LLM for analysis, or generate deterministic offline suggestions
 - Generate AI suggestions with confidence scores
 - Export results to `./out/excel_review_demo.csv`
 - Log all inferences to `./logs/`
@@ -221,7 +240,7 @@ After running the demo, you'll get:
 - **CSV with AI suggestions**: `out/excel_review_demo.csv`
   - Original columns + `AI_SuggestedAction`, `AI_Confidence`, `AI_Rationale`
 - **JSONL audit logs**: `logs/excel_review_assistant.jsonl`
-  - Full trace of every LLM call with input/output/timestamps
+  - Trace of each inference attempt with input/output/timestamps
 - **Visualizations**: Charts of suggestion distribution and confidence
 
 ---
@@ -234,7 +253,7 @@ This template is designed with validated workflows in mind:
 2. **AI_ Column Convention**: All AI outputs use the `AI_` prefix
 3. **Backup Creation**: Writer module creates backups before any modification
 4. **Full Audit Trail**: JSONL logs capture every inference
-5. **Local Inference Only**: No data sent to cloud APIs
+5. **Local-First Inference**: Offline demo and LM Studio paths do not call cloud APIs
 6. **Assistive Mode**: Human review required for all AI suggestions
 
 ### Compliance Header
@@ -256,6 +275,7 @@ Run the test suite:
 
 ```bash
 python scripts/create_sample_workbook.py
+python src/run_excel_review_demo.py --n 5 --offline-demo
 python -m unittest discover -s tests
 python -m compileall -q src app scripts Agentic_Excel_Review_Demo.py
 python scripts/sanitize_scan.py
@@ -293,6 +313,14 @@ Modules marked with ✅ are complete:
 - **M12**: QA Dashboards with Tableau integration
 - **M13**: Optional governed data connectors for historical analysis
 - **M14**: Multi-model comparison and A/B testing
+
+---
+
+## Product Direction
+
+Keep this repository as a serious reusable template for now.
+
+Do not turn it into a SaaS product or package yet. The next quality bar is stronger clone-and-run confidence: offline demo behavior, clearer dependency lanes, CI coverage, documented writer safety, and a UI path that remains useful when LM Studio is not running. A package or hosted product would need a narrower API contract, stronger test fixtures, versioning, security review, and real user validation.
 
 ---
 

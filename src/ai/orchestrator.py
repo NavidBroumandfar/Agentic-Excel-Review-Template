@@ -41,7 +41,7 @@ def _load_sop_indexer_class():
 class ExcelReviewOrchestrator:
     """Orchestrator for Excel review demo pipeline."""
 
-    def __init__(self, config: Optional[Config] = None):
+    def __init__(self, config: Optional[Config] = None, offline_demo: bool = False):
         """
         Initialize orchestrator.
 
@@ -49,6 +49,7 @@ class ExcelReviewOrchestrator:
             config: Config object (if None, loads from config.json)
         """
         self.config = config or load_config()
+        self.offline_demo = offline_demo
         self.out_dir = Path(self.config.out_dir)
         self.out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -70,6 +71,8 @@ class ExcelReviewOrchestrator:
             lm_studio_url=self.lm_studio_url,
             sop_index_dir="data/embeddings",
             log_file="logs/review_assistant.jsonl",
+            enable_rag=not offline_demo,
+            offline_demo=offline_demo,
         )
 
         self.step_logs = []
@@ -106,12 +109,17 @@ class ExcelReviewOrchestrator:
             "AI_model_version": "AI_ModelVersion",
         }
 
+        df = df.copy()
+        old_columns = []
+
         # Map columns and drop old ones to avoid duplicates
         for old_col, new_col in column_mapping.items():
             if old_col in df.columns:
-                df[new_col] = df[old_col]
-                # Drop old column to avoid duplicates
-                df = df.drop(columns=[old_col])
+                df.loc[:, new_col] = df[old_col].to_numpy()
+                old_columns.append(old_col)
+
+        if old_columns:
+            df = df.drop(columns=old_columns)
 
         return df
 
@@ -178,27 +186,37 @@ class ExcelReviewOrchestrator:
             raise
 
         # STEP 3: Build context (optional RAG)
-        try:
-            # Check if SOP indexer is available
-            sop_indexer_class = _load_sop_indexer_class()
-            sop_indexer = sop_indexer_class(embeddings_dir="data/embeddings")
+        if self.offline_demo:
             self._log_step(
                 3,
-                "Build context (RAG)",
-                "SOP indexer initialized",
+                "Build context (offline demo)",
+                "Skipped RAG; using deterministic synthetic suggestions",
                 {
-                    "embeddings_dir": "data/embeddings",
+                    "mode": "offline_demo",
                 },
             )
-        except Exception as e:
-            self._log_step(
-                3,
-                "Build context (RAG)",
-                f"WARNING: RAG context unavailable ({str(e)})",
-                {
-                    "note": "Continuing without RAG context",
-                },
-            )
+        else:
+            try:
+                # Check if SOP indexer is available
+                sop_indexer_class = _load_sop_indexer_class()
+                sop_indexer = sop_indexer_class(embeddings_dir="data/embeddings")
+                self._log_step(
+                    3,
+                    "Build context (RAG)",
+                    "SOP indexer initialized",
+                    {
+                        "embeddings_dir": "data/embeddings",
+                    },
+                )
+            except Exception as e:
+                self._log_step(
+                    3,
+                    "Build context (RAG)",
+                    f"WARNING: RAG context unavailable ({str(e)})",
+                    {
+                        "note": "Continuing without RAG context",
+                    },
+                )
 
         # STEP 4: Call LLM for reasoning
         try:
@@ -258,6 +276,7 @@ class ExcelReviewOrchestrator:
             log_entry = {
                 "timestamp": datetime.now().isoformat(),
                 "module": "M10_Orchestrator",
+                "mode": "offline_demo" if self.offline_demo else "lm_studio",
                 "sample_size": sample_size,
                 "rows_processed": len(df_sample),
                 "output_file": str(output_csv),
@@ -288,12 +307,14 @@ class ExcelReviewOrchestrator:
                 "avg_confidence": round(avg_confidence, 3),
                 "output_file": str(output_csv),
                 "log_file": str(log_file) if "log_file" in locals() else None,
+                "mode": "offline_demo" if self.offline_demo else "lm_studio",
             }
 
             print("=" * 60)
             print("[DONE] Summary:")
             print(f"  Rows processed: {summary['rows_processed']}")
             print(f"  Average confidence: {summary['avg_confidence']}")
+            print(f"  Mode: {summary['mode']}")
             print(f"  Output file: {summary['output_file']}")
             if summary["log_file"]:
                 print(f"  Log file: {summary['log_file']}")
@@ -311,7 +332,7 @@ class ExcelReviewOrchestrator:
             }
 
 
-def run_demo(sample_size: int = 10) -> dict:
+def run_demo(sample_size: int = 10, offline_demo: bool = False) -> dict:
     """
     Run the Excel review demo pipeline on a small sample of the review sheet.
 
@@ -325,7 +346,7 @@ def run_demo(sample_size: int = 10) -> dict:
             - output_path: str (CSV path)
             - log_path: str or None
     """
-    orchestrator = ExcelReviewOrchestrator()
+    orchestrator = ExcelReviewOrchestrator(offline_demo=offline_demo)
     result = orchestrator.run_demo(sample_size=sample_size)
 
     # Normalize key names to match expected interface
@@ -334,6 +355,7 @@ def run_demo(sample_size: int = 10) -> dict:
         "avg_confidence": result.get("avg_confidence"),
         "output_path": result.get("output_file", "out/excel_review_demo.csv"),
         "log_path": result.get("log_file"),
+        "mode": result.get("mode"),
     }
 
 
@@ -345,9 +367,14 @@ def main():
     parser.add_argument(
         "--n", type=int, default=10, help="Number of sample rows to process"
     )
+    parser.add_argument(
+        "--offline-demo",
+        action="store_true",
+        help="Use deterministic synthetic AI suggestions without LM Studio or RAG",
+    )
     args = parser.parse_args()
 
-    orchestrator = ExcelReviewOrchestrator()
+    orchestrator = ExcelReviewOrchestrator(offline_demo=args.offline_demo)
     result = orchestrator.run_demo(sample_size=args.n)
 
     if "error" in result:

@@ -22,6 +22,8 @@ import os
 # Add src to path for imports
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
+from src.ai.offline_demo import generate_offline_ai_review
+
 # Configure logging
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
@@ -64,6 +66,7 @@ class ReviewAssistant:
         sop_index_dir: str = "data/embeddings",
         log_file: str = "logs/review_assistant.jsonl",
         enable_rag: bool = True,
+        offline_demo: bool = False,
     ):
         """
         Initialize the Review Assistant.
@@ -73,14 +76,16 @@ class ReviewAssistant:
             sop_index_dir: Directory containing SOP embeddings
             log_file: Path to JSONL log file
             enable_rag: Whether to initialize optional SOP vector retrieval
+            offline_demo: Use deterministic synthetic suggestions instead of LM Studio
         """
         self.lm_studio_url = lm_studio_url
         self.sop_index_dir = sop_index_dir
         self.log_file = log_file
+        self.offline_demo = offline_demo
         self.rag_available = False
 
         self.sop_indexer = None
-        if enable_rag:
+        if enable_rag and not offline_demo:
             try:
                 sop_indexer_class = _load_sop_indexer_class()
                 self.sop_indexer = sop_indexer_class(embeddings_dir=sop_index_dir)
@@ -96,7 +101,10 @@ class ReviewAssistant:
         # Create logs directory
         Path(self.log_file).parent.mkdir(parents=True, exist_ok=True)
 
-        logger.info(f"Review Assistant initialized with LM Studio at {lm_studio_url}")
+        if self.offline_demo:
+            logger.info("Review Assistant initialized in deterministic offline demo mode")
+        else:
+            logger.info(f"Review Assistant initialized with LM Studio at {lm_studio_url}")
 
     def _load_prompt_template(self) -> str:
         """Load the review prompt template."""
@@ -306,6 +314,11 @@ Context: {context}"""
         Returns:
             Dictionary with AI inference results
         """
+        if self.offline_demo:
+            result = generate_offline_ai_review(row)
+            self._log_inference(row.to_dict(), [], result)
+            return result
+
         # Try multiple possible column names for comments
         comment = ""
         for col_name in ["Site Review", "Comment", "Review Comment", "ReviewComment"]:
@@ -527,7 +540,7 @@ Context: {context}"""
         logger.info(f"Processing {len(df)} rows")
 
         # Test LM Studio connection
-        if not self._test_lm_studio_connection():
+        if not self.offline_demo and not self._test_lm_studio_connection():
             logger.error("Cannot connect to LM Studio. Please ensure it's running.")
             return df
 

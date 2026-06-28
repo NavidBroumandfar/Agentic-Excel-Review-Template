@@ -153,19 +153,22 @@ def write_new_sheet_win32(workbook_path: str, sheet_name: str, df: pd.DataFrame)
 def write_new_sheet_openpyxl(workbook_path: str, sheet_name: str, df: pd.DataFrame):
     from openpyxl import load_workbook
 
-    wb = load_workbook(workbook_path, keep_vba=True)
-    existing = wb.sheetnames
-    sheet_name_final = _next_available_sheet_name(existing, sheet_name)
-    ws = wb.create_sheet(sheet_name_final)
+    wb = load_workbook(workbook_path, keep_vba=workbook_path.lower().endswith(".xlsm"))
+    try:
+        existing = wb.sheetnames
+        sheet_name_final = _next_available_sheet_name(existing, sheet_name)
+        ws = wb.create_sheet(sheet_name_final)
 
-    # Headers
-    ws.append(list(df.columns))
-    # Rows
-    for _, row in df.iterrows():
-        ws.append(row.tolist())
+        # Headers
+        ws.append(list(df.columns))
+        # Rows
+        for _, row in df.iterrows():
+            ws.append(row.tolist())
 
-    wb.save(workbook_path)
-    return sheet_name_final
+        wb.save(workbook_path)
+        return sheet_name_final
+    finally:
+        wb.close()
 
 
 def run_writer(

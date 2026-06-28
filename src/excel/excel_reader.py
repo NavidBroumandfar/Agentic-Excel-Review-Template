@@ -84,23 +84,23 @@ def read_review_sheet(config: Config) -> Tuple[pd.DataFrame, SheetProfile]:
     if not xlsx.exists():
         raise RuntimeError(f"Input file not found: {xlsx}")
 
-    # Read raw sheet (no header) to detect header row robustly
-    df_raw = pd.read_excel(
-        xlsx, sheet_name=config.sheet_name, header=None, engine="openpyxl", dtype=str
-    )
-    if df_raw.empty:
-        raise RuntimeError(f"Sheet '{config.sheet_name}' is empty in {xlsx.name}")
+    with pd.ExcelFile(xlsx, engine="openpyxl") as workbook:
+        # Read raw sheet (no header) to detect header row robustly
+        df_raw = pd.read_excel(
+            workbook, sheet_name=config.sheet_name, header=None, dtype=str
+        )
+        if df_raw.empty:
+            raise RuntimeError(f"Sheet '{config.sheet_name}' is empty in {xlsx.name}")
 
-    header_idx = _detect_header(df_raw)
+        header_idx = _detect_header(df_raw)
 
-    # Re-read with detected header
-    df = pd.read_excel(
-        xlsx,
-        sheet_name=config.sheet_name,
-        header=header_idx,
-        engine="openpyxl",
-        dtype=str,
-    )
+        # Re-read with detected header
+        df = pd.read_excel(
+            workbook,
+            sheet_name=config.sheet_name,
+            header=header_idx,
+            dtype=str,
+        )
 
     df = _clean_df(df)
     profile = _profile(df, config.sheet_name, header_idx)

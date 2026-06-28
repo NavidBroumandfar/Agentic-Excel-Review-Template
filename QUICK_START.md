@@ -4,7 +4,7 @@
 
 ### **Prerequisites:**
 1. Python 3.11+ installed
-2. LM Studio downloaded and running (optional for full demo)
+2. LM Studio downloaded and running (optional; not needed for offline demo)
 
 ---
 
@@ -40,6 +40,13 @@ python -c "from src.excel.excel_reader import read_review_sheet; from src.utils.
 ```bash
 python -c "import pandas as pd; df = pd.read_excel('data/Sample_Review_Workbook.xlsx'); print(df)"
 ```
+
+### **6. Run the offline demo pipeline:**
+```bash
+python src/run_excel_review_demo.py --n 5 --offline-demo
+```
+
+This creates deterministic synthetic `AI_*` suggestions in `out/excel_review_demo.csv` without LM Studio, RAG, network calls, or private data.
 
 ---
 
@@ -88,6 +95,8 @@ This will:
 4. **Generates** AI suggestions with confidence scores
 5. **Writes** to CSV with AI_ columns
 6. **Logs** everything to JSONL for audit
+
+Use `--offline-demo` when you want deterministic demo output without LM Studio or RAG.
 
 ---
 
@@ -217,6 +226,12 @@ For the quick test without LM Studio, you should see:
 ✅ Loaded 5 rows from ReviewSheet
 ```
 
+For the offline demo, you should see:
+```
+Mode: offline_demo
+[SUCCESS] Demo completed successfully!
+```
+
 For the full demo with LM Studio, the smoke test should end with:
 ```
 LM Studio connection OK
@@ -229,8 +244,9 @@ LM Studio connection OK
 1. Read `README.md` for full documentation
 2. Check `docs/Project_Structure.md` for architecture
 3. Explore `src/` modules
-4. Replace sample data with your own Excel file
-5. Place your SOP documents in `data/docs/`
+4. Run `python src/run_excel_review_demo.py --n 5 --offline-demo`
+5. Replace sample data with your own Excel file when you are ready
+6. Place your SOP documents in `data/docs/` only if you want to test optional RAG
 
 ---
 

@@ -1,35 +1,36 @@
 # Current Status
 
-- Last updated: 2026-06-25
-- Status: paused
+- Last updated: 2026-06-28
+- Status: active cleanup loop complete
 - Planning notes: maintained outside this public repository
 - GitHub repo: `https://github.com/NavidBroumandfar/Agentic-Excel-Review-Template.git`
 
 ## Current Objective
 
-Maintain a generic open-source template for agentic Excel review using RAG and local LLMs.
+Maintain a generic open-source template for local-first AI-assisted Excel review using deterministic offline demos, optional RAG, and optional local LLMs.
 
 ## Current Phase Or Milestone
 
-Paused portfolio template.
+Public reusable template hardening.
 
 ## Latest Relevant Branch/Commit
 
 - Branch: `main`
-- Commit: `cb96f4e 2026-06-25 Add ops current status handoff`
+- Commit: final offline-demo cleanup commit from this loop
 
 ## Recent Progress
 
-- Last audited work updated module references and log naming conventions.
-- Repository includes notebooks, app, docs, compliance, templates, scripts, and source.
+- Public-readiness cleanup was committed and pushed.
+- Offline demo mode now provides deterministic synthetic `AI_*` suggestions without LM Studio or RAG.
+- Focused tests cover offline behavior, writer backup/new-sheet safety, optional imports, sanitation scanning, reader behavior, and config loading.
 
 ## Current Blocker
 
-Needs a reason to resume beyond maintenance.
+No blocker. Remaining product decision is to keep this as a reusable template until clone-and-run quality and user signal justify packaging or a product.
 
 ## Next Action
 
-Decide whether this remains a portfolio artifact or becomes a product seed.
+Keep improving clone-and-run quality, UI no-model behavior, and public docs before considering package or SaaS direction.
 
 ## Guardrails
 

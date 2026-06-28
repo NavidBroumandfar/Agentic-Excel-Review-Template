@@ -62,6 +62,9 @@ PATTERNS = [
     ),
 ]
 
+ALLOW_MARKER = "public-scan: allow"
+ALLOWABLE_FALSE_POSITIVE_LABELS = {"legacy_brand", "internal_project_residue"}
+
 
 def candidate_files() -> list[Path]:
     result = subprocess.run(
@@ -89,6 +92,11 @@ def scan_file(path: Path) -> list[tuple[str, int, str]]:
     for line_number, line in enumerate(text.splitlines(), start=1):
         for label, pattern in PATTERNS:
             if pattern.search(line):
+                if (
+                    ALLOW_MARKER in line
+                    and label in ALLOWABLE_FALSE_POSITIVE_LABELS
+                ):
+                    continue
                 findings.append((label, line_number, line.strip()[:160]))
     return findings
 

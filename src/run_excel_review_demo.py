@@ -31,6 +31,7 @@ def main():
 Examples:
   python src/run_excel_review_demo.py --n 10
   python src/run_excel_review_demo.py --n 5
+  python src/run_excel_review_demo.py --n 5 --offline-demo
         """
     )
     parser.add_argument(
@@ -39,11 +40,18 @@ Examples:
         default=10,
         help="Number of sample rows to process (default: 10)",
     )
+    parser.add_argument(
+        "--offline-demo",
+        action="store_true",
+        help="Use deterministic synthetic AI suggestions without LM Studio or RAG",
+    )
     
     args = parser.parse_args()
     
     print("Excel Review Agentic Automation - Demo Pipeline")
     print(f"Processing {args.n} sample rows...")
+    if args.offline_demo:
+        print("Mode: offline demo (deterministic synthetic AI suggestions)")
     print()
     
     try:
@@ -51,7 +59,9 @@ Examples:
         config = load_config()
         
         # Initialize orchestrator
-        orchestrator = ExcelReviewOrchestrator(config=config)
+        orchestrator = ExcelReviewOrchestrator(
+            config=config, offline_demo=args.offline_demo
+        )
         
         # Run demo
         result = orchestrator.run_demo(sample_size=args.n)
