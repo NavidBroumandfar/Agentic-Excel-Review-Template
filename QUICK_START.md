@@ -16,12 +16,17 @@ git clone https://github.com/NavidBroumandfar/Agentic-Excel-Review-Template.git
 cd Agentic-Excel-Review-Template
 ```
 
-### **2. Install dependencies:**
+### **2. Install core dependencies:**
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-core.txt
 ```
 
-### **3. Test Excel reader:**
+### **3. Ensure the dummy workbook exists:**
+```bash
+python scripts/create_sample_workbook.py
+```
+
+### **4. Test Excel reader:**
 ```bash
 python -c "from src.excel.excel_reader import read_review_sheet; from src.utils.config_loader import load_config; df, profile = read_review_sheet(load_config()); print(f'✅ Loaded {profile.row_count} rows from {profile.sheet_name}')"
 ```
@@ -31,7 +36,7 @@ python -c "from src.excel.excel_reader import read_review_sheet; from src.utils.
 ✅ Loaded 5 rows from ReviewSheet
 ```
 
-### **4. View sample data:**
+### **5. View sample data:**
 ```bash
 python -c "import pandas as pd; df = pd.read_excel('data/Sample_Review_Workbook.xlsx'); print(df)"
 ```
@@ -39,6 +44,12 @@ python -c "import pandas as pd; df = pd.read_excel('data/Sample_Review_Workbook.
 ---
 
 ## 🤖 **Full Demo (With LM Studio)**
+
+For the full RAG + UI demo path, install the aggregate requirements:
+
+```bash
+pip install -r requirements.txt
+```
 
 ### **1. Start LM Studio:**
 - Download from https://lmstudio.ai
@@ -54,7 +65,7 @@ python lmstudio_smoketest.py
 cd ../..
 ```
 
-**Expected:** "LM Studio is running and ready!" ✅
+**Expected:** `LM Studio connection OK`
 
 ### **3. Run demo pipeline:**
 ```bash
@@ -135,8 +146,16 @@ streamlit run src/ui/excel_review_app.py
    - Design principles
    - Technical stack details
 
+4. **Pitch Tab:**
+   - Public-facing visual summary
+   - Before/after workload estimates
+   - Implementation roadmap and value framing
+
 ### **Requirements for UI:**
-- Streamlit installed (`pip install streamlit` - already in requirements.txt)
+- Core + UI dependencies installed:
+  ```bash
+  pip install -r requirements-core.txt -r requirements-ui.txt
+  ```
 - LM Studio running (for chat and AI analysis features)
 - Properly configured `config.json`
 
@@ -193,11 +212,14 @@ python scripts/create_sample_workbook.py
 
 ## ✅ **Success Indicators**
 
-You should see:
+For the quick test without LM Studio, you should see:
 ```
 ✅ Loaded 5 rows from ReviewSheet
-✅ Config loaded successfully
-✅ LM Studio connection: OK
+```
+
+For the full demo with LM Studio, the smoke test should end with:
+```
+LM Studio connection OK
 ```
 
 ---

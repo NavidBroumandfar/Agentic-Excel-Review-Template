@@ -12,7 +12,7 @@ import json
 import sys
 import os
 from pathlib import Path
-import requests
+from typing import Any
 
 # Add project root to path for imports
 project_root = Path(__file__).parent.parent.parent
@@ -20,7 +20,32 @@ if str(project_root) not in sys.path:
     sys.path.insert(0, str(project_root))
 
 from src.utils.config_loader import load_config
-from src.utils.sop_indexer import SOPIndexer
+
+
+def _load_sop_indexer_class():
+    """Import optional RAG dependencies only when interactive RAG is requested."""
+    try:
+        from src.utils.sop_indexer import SOPIndexer
+
+        return SOPIndexer
+    except ModuleNotFoundError as exc:
+        if exc.name != "src":
+            raise
+
+    from utils.sop_indexer import SOPIndexer
+
+    return SOPIndexer
+
+
+def _load_requests():
+    try:
+        import requests
+
+        return requests
+    except ModuleNotFoundError as exc:
+        raise RuntimeError(
+            "Missing dependency 'requests'. Install requirements-core.txt to use LM Studio chat."
+        ) from exc
 
 
 def get_excel_review_system_prompt() -> str:
@@ -73,7 +98,7 @@ def get_lm_studio_url() -> str:
     return lm_studio_url
 
 
-def get_rag_context(message: str, sop_indexer: SOPIndexer = None) -> str:
+def get_rag_context(message: str, sop_indexer: Any = None) -> str:
     """
     Get relevant SOP context using RAG if available and if message is Review-related.
 
@@ -124,7 +149,7 @@ def send_message(
     lm_studio_url: str,
     message: str,
     conversation_history: list = None,
-    sop_indexer: SOPIndexer = None,
+    sop_indexer: Any = None,
     include_rag: bool = True,
 ) -> tuple[str, list]:
     """
@@ -152,6 +177,11 @@ def send_message(
 
     # Add user message to history
     conversation_history.append({"role": "user", "content": enhanced_message})
+
+    try:
+        requests = _load_requests()
+    except RuntimeError as e:
+        return f"[ERROR] {str(e)}", conversation_history
 
     try:
         payload = {
@@ -216,7 +246,8 @@ def main():
     # Initialize SOP indexer for RAG (optional)
     sop_indexer = None
     try:
-        sop_indexer = SOPIndexer(embeddings_dir="data/embeddings")
+        sop_indexer_class = _load_sop_indexer_class()
+        sop_indexer = sop_indexer_class(embeddings_dir="data/embeddings")
         print("[OK] SOP Indexer loaded - RAG context available\n")
     except Exception as e:
         print(f"[INFO] SOP Indexer not available - RAG disabled ({str(e)[:50]})\n")

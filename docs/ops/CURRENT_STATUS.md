@@ -2,7 +2,7 @@
 
 - Last updated: 2026-06-25
 - Status: paused
-- Builder-ops source: `/Users/navidbr/Projects/builder-ops/projects/paused/agentic-excel-review-template.md`
+- Planning notes: maintained outside this public repository
 - GitHub repo: `https://github.com/NavidBroumandfar/Agentic-Excel-Review-Template.git`
 
 ## Current Objective
@@ -16,7 +16,7 @@ Paused portfolio template.
 ## Latest Relevant Branch/Commit
 
 - Branch: `main`
-- Commit: `2ed2439 2026-04-03 Update module references and log naming conventions`
+- Commit: `cb96f4e 2026-06-25 Add ops current status handoff`
 
 ## Recent Progress
 
@@ -40,4 +40,3 @@ Decide whether this remains a portfolio artifact or becomes a product seed.
 ## Review Note
 
 Review quarterly or when Excel/document review work becomes relevant again.
-

@@ -25,7 +25,7 @@ Place your review workbook here:
 ### 2. SOP Documents (Optional)
 
 Place your SOP/policy documents in `data/docs/`:
-- Supported formats: PDF, DOCX, TXT
+- Supported formats: PDF, DOCX
 - These documents will be indexed by the RAG system
 - They provide context for AI suggestions
 
@@ -62,7 +62,7 @@ The `outputs/` directory contains:
 
 ---
 
-**Note**: This template does not include real data. You must provide your own Excel workbook and SOP documents.
+**Note**: This template includes only synthetic sample data. Replace it with your own workbook and SOP documents before using the pipeline on a real workflow.
 
-For a quick test, you can create a simple Excel file with dummy data matching the structure described above.
+For a quick test, regenerate the included sample workbook with `python scripts/create_sample_workbook.py`.
 

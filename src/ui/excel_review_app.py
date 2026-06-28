@@ -40,7 +40,7 @@ TRANSLATIONS = {
         # Common UI
         "app_title": "Excel Review Agentic Assistant",
         "app_subtitle": "Local AI assistant prototype for Excel review (read-only, suggestions only)",
-        "designed_by": "Designed by Navid Broumandfar · Author, AI Agent & Cognitive Systems Architect",
+        "designed_by": "Created by Navid Broumandfar · Local AI workflow template",
         "language_label": "Language / Langue",
         
         # Tab Names
@@ -215,7 +215,7 @@ Please verify that:
         "future_phases": "Future Phases (Planned):",
         "m12_plus": "M12+: MCP/Tools integration for extensions",
         "m13_plus": "M13+: Advanced QA dashboards",
-        "m14_plus": "M14+: Data Lake + internal LLM APIs",
+        "m14_plus": "M14+: Optional governed data connectors",
         "roadmap_note": "Note: The system is designed modularly to allow adding new features without disrupting existing modules.",
         "tech_stack": "Technical Stack",
         "main_tech": "Main Technologies:",
@@ -268,7 +268,7 @@ Please verify that:
         "pitch_annual_savings_value": "€13,500 per reviewer",
         "pitch_time_saved_value": "300 hours per year",
         "pitch_phase_1": "Phase 1: ✅ Completed - Local Prototype (M1-M10)",
-        "pitch_phase_2": "Phase 2: 🔄 Pending - Integrate with internal APIs",
+        "pitch_phase_2": "Phase 2: 🔄 Pending - Add optional governed connectors",
         "pitch_phase_3": "Phase 3: 📋 Planned - Pilot with process team",
         "pitch_phase_4": "Phase 4: 🔮 Future - Industrialization",
         "pitch_benefit_1": "AI supports humans",
@@ -277,14 +277,14 @@ Please verify that:
         "pitch_benefit_4": "Better consistency",
         "pitch_benefit_5": "Full audit trail",
         "pitch_next_1": "Prototype completed",
-        "pitch_next_2": "Request API access",
+        "pitch_next_2": "Define connector requirements",
         "pitch_next_3": "Schedule pilot",
         "pitch_next_4": "Plan industrialization",
         "pitch_cta": "Questions? Let's discuss!",
         # Development Value & Agentic AI Section
         "pitch_tech_value": "Technology & Development Value",
-        "pitch_dev_value_title": "Internal Development Value",
-        "pitch_dev_value_desc": "This prototype was developed internally, leveraging domain expertise and modern AI capabilities without external consulting or IT team resources.",
+        "pitch_dev_value_title": "Template Development Value",
+        "pitch_dev_value_desc": "This prototype is packaged as a reusable local template for teams exploring AI-assisted Excel review without sending workbook data to cloud LLM services.",
         "pitch_dev_cost_saved": "Development Cost Saved",
         "pitch_dev_cost_estimate": "Estimated equivalent consulting cost",
         "pitch_dev_cost_note": "Based on industry rates for similar AI automation projects",
@@ -307,7 +307,7 @@ Please verify that:
         # Common UI
         "app_title": "Assistant Agentique de Revue Excel",
         "app_subtitle": "Prototype d'assistant IA local pour la revue Excel (lecture seule, suggestions uniquement)",
-        "designed_by": "Conçu par Navid Broumandfar · Auteur, Agent IA et Architecte de Systèmes Cognitifs",
+        "designed_by": "Créé par Navid Broumandfar · Template local de workflow IA",
         "language_label": "Langue / Language",
         
         # Tab Names
@@ -482,7 +482,7 @@ Veuillez vérifier que:
         "future_phases": "Phases Futures (Planifiées):",
         "m12_plus": "M12+: Intégration MCP/Tools pour extensions",
         "m13_plus": "M13+: Dashboards QA avancés",
-        "m14_plus": "M14+: Data Lake + APIs LLM internes",
+        "m14_plus": "M14+: Connecteurs de données gouvernés optionnels",
         "roadmap_note": "Note: Le système est conçu de manière modulaire pour permettre l'ajout de nouvelles fonctionnalités sans perturber les modules existants.",
         "tech_stack": "Stack Technique",
         "main_tech": "Technologies Principales:",
@@ -874,10 +874,9 @@ def call_review_assistant(
 
 You are connected to a local agentic pipeline that analyzes review sheets from Excel workbooks.
 
-=== CREATOR & ARCHITECT INFORMATION ===
-- The Excel Review Agentic Automation system was created, designed, and developed entirely by Navid Broumandfar
-- Navid Broumandfar is the sole creator, author, AI Agent, and Cognitive Systems Architect of this system
-- When asked about the creator, designer, or architect, you must accurately state that Navid Broumandfar is the creator
+=== PROJECT ATTRIBUTION ===
+- This repository is authored by Navid Broumandfar as a reusable local AI workflow template.
+- Mention attribution only when it is relevant to the user's question.
 
 === WHAT IS THIS SYSTEM? ===
 This is an Excel Review Agentic Automation system that:
@@ -897,7 +896,7 @@ The agentic automation system aims to:
 The system is designed as a modular architecture with the following components:
 - M1: Excel Reader - Safe read-only ingestion of Excel workbooks
 - M2: AI Review Assistant - Comment analysis with RAG + local LLM
-- M3: Safe Writer - Secure writing of AI_ columns (no modification of validated data)
+- M3: Safe Writer - Creates backups and writes AI outputs only to new sheets or files
 - M4: Log Manager - Centralized JSONL log management for traceability
 - M5: Taxonomy Manager - Standardized reason dictionary management
 - M6: SOP Indexer - RAG index for SOP context retrieval
@@ -941,12 +940,12 @@ Completed Phases (M1-M11):
 Future Phases (Planned):
 - M12+: MCP/Tools integration for extensions
 - M13+: Advanced QA dashboards
-- M14+: Data Lake + internal LLM APIs
+- M14+: Optional governed data connectors
 
 === YOUR ROLE ===
 - Answer questions about the Excel review dataset and process
 - Explain what this system is and the objectives of the automation
-- Describe the system architecture and design (by Navid Broumandfar)
+- Describe the system architecture and design
 - Present the advantages of the automation
 - Discuss the roadmap and project phases
 - Provide insights based on the data context provided
@@ -958,7 +957,7 @@ Important:
 - Base your answers on the provided dataset context
 - If you don't know something, say so clearly
 - Use French when appropriate for French-speaking users
-- Always accurately identify Navid Broumandfar as the creator when asked
+- Use repository attribution only when relevant
 - You are aware of the full roadmap and can discuss any phase
 """
 
@@ -1236,7 +1235,7 @@ def main():
             if st.button(
                 label,
                 key=f"tab_btn_{idx}",
-                use_container_width=True,
+                width="stretch",
                 type="primary" if st.session_state.current_tab == idx else "secondary"
             ):
                 st.session_state.current_tab = idx
@@ -1311,18 +1310,18 @@ def main():
                 unsafe_allow_html=True,
             )
             st.bar_chart(
-                top_reasons_df.set_index(t["reason"]), height=300, use_container_width=True
+                top_reasons_df.set_index(t["reason"]), height=300, width="stretch"
             )
             st.markdown("</div>", unsafe_allow_html=True)
 
             # Also show as table
             with st.expander(t["view_details"]):
-                st.dataframe(top_reasons_df, use_container_width=True, hide_index=True)
+                st.dataframe(top_reasons_df, width="stretch", hide_index=True)
 
         # Dataset preview
         st.markdown("---")
         st.markdown(f"### {t['data_preview']}")
-        st.dataframe(df.head(10), use_container_width=True, height=400)
+        st.dataframe(df.head(10), width="stretch", height=400)
 
         st.caption(t["showing_first_rows"].format(total=len(df)))
 
@@ -1350,7 +1349,7 @@ def main():
             analyze_button = st.button(
                 t["launch_analysis"],
                 type="primary",
-                use_container_width=True,
+                width="stretch",
             )
 
         # Initialize session state for analysis results
@@ -1466,7 +1465,7 @@ def main():
             st.markdown(f"#### {t['data_with_ai_columns']}")
             st.dataframe(
                 st.session_state.analyzed_df,
-                use_container_width=True,
+                width="stretch",
                 height=400,
             )
 
@@ -1483,7 +1482,7 @@ def main():
 
             with col2:
                 st.markdown("<br>", unsafe_allow_html=True)
-                if st.button(t["export_button"], use_container_width=True):
+                if st.button(t["export_button"], width="stretch"):
                     try:
                         out_dir = Path(config.out_dir)
                         out_dir.mkdir(parents=True, exist_ok=True)
@@ -1555,7 +1554,7 @@ def main():
         with col2:
             st.markdown("<br>", unsafe_allow_html=True)  # Spacer
             submit_button = st.button(
-                t["send"], type="primary", use_container_width=True
+                t["send"], type="primary", width="stretch"
             )
 
         # Handle question submission
@@ -1622,26 +1621,26 @@ def main():
             st.rerun()
 
         with col1:
-            if st.button(t["q_main_corrections"], use_container_width=True):
+            if st.button(t["q_main_corrections"], width="stretch"):
                 handle_suggested_question(t["q_main_corrections_full"])
 
         with col2:
-            if st.button(t["q_what_is_system"], use_container_width=True):
+            if st.button(t["q_what_is_system"], width="stretch"):
                 handle_suggested_question(t["q_what_is_system_full"])
 
         with col3:
-            if st.button(t["q_architecture"], use_container_width=True):
+            if st.button(t["q_architecture"], width="stretch"):
                 handle_suggested_question(t["q_architecture_full"])
 
         # Additional suggested questions row
         col4, col5 = st.columns(2)
 
         with col4:
-            if st.button(t["q_automation_objectives"], use_container_width=True):
+            if st.button(t["q_automation_objectives"], width="stretch"):
                 handle_suggested_question(t["q_automation_objectives_full"])
 
         with col5:
-            if st.button(t["q_roadmap"], use_container_width=True):
+            if st.button(t["q_roadmap"], width="stretch"):
                 handle_suggested_question(t["q_roadmap_full"])
 
     # ========================================================================
@@ -1963,7 +1962,7 @@ def main():
         }
 
         roadmap_df = pd.DataFrame(roadmap_data)
-        st.dataframe(roadmap_df, use_container_width=True, hide_index=True)
+        st.dataframe(roadmap_df, width="stretch", hide_index=True)
 
         st.markdown(f"""
 **{t['future_phases']}**
@@ -2106,7 +2105,7 @@ def main():
             """,
             unsafe_allow_html=True,
         )
-        st.bar_chart(pain_data.set_index("Category"), height=300, use_container_width=True)
+        st.bar_chart(pain_data.set_index("Category"), height=300, width="stretch")
         st.markdown("</div>", unsafe_allow_html=True)
 
         # List key issues - modern minimal style
@@ -2217,7 +2216,7 @@ def main():
             """,
             unsafe_allow_html=True,
         )
-        st.bar_chart(comparison_data.set_index("Category"), height=300, use_container_width=True)
+        st.bar_chart(comparison_data.set_index("Category"), height=300, width="stretch")
         st.markdown("</div>", unsafe_allow_html=True)
 
         # Highlight box with annual savings - modern design

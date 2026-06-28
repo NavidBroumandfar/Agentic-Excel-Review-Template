@@ -12,7 +12,6 @@ Created by: Navid Broumandfar
 
 import json
 import logging
-import requests
 import pandas as pd
 from pathlib import Path
 from typing import Dict, Any, List, Optional
@@ -23,13 +22,37 @@ import os
 # Add src to path for imports
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 
-from utils.sop_indexer import SOPIndexer
-
 # Configure logging
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
 )
 logger = logging.getLogger(__name__)
+
+
+def _load_sop_indexer_class():
+    """Import the optional RAG stack only when a caller enables it."""
+    try:
+        from src.utils.sop_indexer import SOPIndexer
+
+        return SOPIndexer
+    except ModuleNotFoundError as exc:
+        if exc.name != "src":
+            raise
+
+    from utils.sop_indexer import SOPIndexer
+
+    return SOPIndexer
+
+
+def _load_requests():
+    try:
+        import requests
+
+        return requests
+    except ModuleNotFoundError as exc:
+        raise RuntimeError(
+            "Missing dependency 'requests'. Install requirements-core.txt to use LM Studio."
+        ) from exc
 
 
 class ReviewAssistant:
@@ -40,6 +63,7 @@ class ReviewAssistant:
         lm_studio_url: str = "http://127.0.0.1:1234/v1",
         sop_index_dir: str = "data/embeddings",
         log_file: str = "logs/review_assistant.jsonl",
+        enable_rag: bool = True,
     ):
         """
         Initialize the Review Assistant.
@@ -48,13 +72,23 @@ class ReviewAssistant:
             lm_studio_url: LM Studio API endpoint
             sop_index_dir: Directory containing SOP embeddings
             log_file: Path to JSONL log file
+            enable_rag: Whether to initialize optional SOP vector retrieval
         """
         self.lm_studio_url = lm_studio_url
         self.sop_index_dir = sop_index_dir
         self.log_file = log_file
+        self.rag_available = False
 
-        # Initialize SOP indexer
-        self.sop_indexer = SOPIndexer(embeddings_dir=sop_index_dir)
+        self.sop_indexer = None
+        if enable_rag:
+            try:
+                sop_indexer_class = _load_sop_indexer_class()
+                self.sop_indexer = sop_indexer_class(embeddings_dir=sop_index_dir)
+                self.rag_available = True
+            except Exception as exc:
+                logger.warning(
+                    "RAG unavailable; continuing without SOP retrieval: %s", exc
+                )
 
         # Load prompt template
         self.prompt_template = self._load_prompt_template()
@@ -97,6 +131,7 @@ Context: {context}"""
     def _test_lm_studio_connection(self) -> bool:
         """Test connection to LM Studio."""
         try:
+            requests = _load_requests()
             response = requests.get(f"{self.lm_studio_url}/models", timeout=5)
             if response.status_code == 200:
                 logger.info("LM Studio connection successful")
@@ -119,6 +154,7 @@ Context: {context}"""
     def _call_lm_studio(self, prompt: str) -> Optional[str]:
         """Call LM Studio API for inference."""
         try:
+            requests = _load_requests()
             payload = {
                 "model": "local-model",  # LM Studio uses this for local models
                 "messages": [{"role": "user", "content": prompt}],
@@ -291,13 +327,23 @@ Context: {context}"""
 
         try:
             # Retrieve relevant context using vector store search
-            context_chunks = self.sop_indexer.vector_store.search(comment, top_k=4)
-            context_text = "\n\n".join(
-                [
-                    chunk.get("content", chunk.get("text", ""))
-                    for chunk in context_chunks
-                ]
-            )
+            context_chunks = []
+            context_text = ""
+            if self.sop_indexer is not None:
+                try:
+                    context_chunks = self.sop_indexer.vector_store.search(
+                        comment, top_k=4
+                    )
+                    context_text = "\n\n".join(
+                        [
+                            chunk.get("content", chunk.get("text", ""))
+                            for chunk in context_chunks
+                        ]
+                    )
+                except Exception as exc:
+                    logger.warning(
+                        "RAG retrieval failed; continuing without context: %s", exc
+                    )
 
             # Generate prompt
             prompt = self._generate_prompt(comment, context_text)

@@ -69,6 +69,12 @@ This template is ideal for:
 - KPI dashboard and visualization
 - Zero-write mode for safety
 
+### UI Preview
+
+![Streamlit overview desktop](docs/assets/ui-overview.png)
+
+![Streamlit overview mobile](docs/assets/ui-overview-mobile.png)
+
 ---
 
 ## 📁 Architecture
@@ -103,7 +109,7 @@ src/
 ### Prerequisites
 
 1. **Python 3.11+**
-2. **LM Studio** (for local LLM inference)
+2. **LM Studio** (optional; required only for local LLM inference)
    - Download from [lmstudio.ai](https://lmstudio.ai)
    - Load a model (e.g., Llama 3 or Mistral)
    - Start the local server (default: `http://127.0.0.1:1234/v1`)
@@ -118,15 +124,32 @@ src/
 
 2. **Install dependencies**
    ```bash
+   # Core Excel reader/writer and tests
+   pip install -r requirements-core.txt
+
+   # Optional: add Streamlit UI dependencies
+   pip install -r requirements-ui.txt
+
+   # Optional: full demo install, including RAG/vector dependencies
    pip install -r requirements.txt
    ```
+
+   Dependency groups:
+   - `requirements-core.txt`: Excel reader/writer, config, local LM Studio client, logging, reporting helpers.
+   - `requirements-ui.txt`: Streamlit and visual demo dependencies. Install with core unless using `requirements.txt`.
+   - `requirements-rag.txt`: Optional ChromaDB/FAISS/SentenceTransformers/PDF/DOCX stack for SOP retrieval.
+   - `requirements-dev.txt`: Minimal dependencies for CI and `unittest` verification.
 
 3. **Prepare your data**
    - Place your Excel workbook in `./data/` (e.g., `Sample_Review_Workbook.xlsx`)
    - Place any SOP documents in `./data/docs/` for RAG indexing
    - Update `config.json` with your file paths
+   - If the sample workbook is missing, regenerate it with:
+     ```bash
+     python scripts/create_sample_workbook.py
+     ```
 
-4. **Start LM Studio**
+4. **Start LM Studio** (for AI analysis/chat)
    - Open LM Studio
    - Load a model
    - Go to 'Local Server' tab and click 'Start Server'
@@ -232,11 +255,10 @@ All modules include a compliance notice:
 Run the test suite:
 
 ```bash
-# All tests
-python -m pytest tests/
-
-# Specific module
-python -m pytest tests/test_review_assistant.py -v
+python scripts/create_sample_workbook.py
+python -m unittest discover -s tests
+python -m compileall -q src app scripts Agentic_Excel_Review_Demo.py
+python scripts/sanitize_scan.py
 ```
 
 ---
@@ -245,8 +267,9 @@ python -m pytest tests/test_review_assistant.py -v
 
 - `docs/LM_STUDIO_SETUP.md` - Detailed LM Studio setup guide
 - `docs/Project_Structure.md` - Architecture overview
-- `docs/SOP_Indexer_README.md` - RAG indexing guide
-- `docs/CHAT_GUIDE.md` - Using the Streamlit chat interface
+- `src/ui/README.md` - Streamlit interface guide
+- `QUICK_START.md` - First-run commands and troubleshooting
+- `CHANGELOG.md` - Public project change history
 
 ---
 
@@ -268,7 +291,7 @@ Modules marked with ✅ are complete:
 
 **Future Enhancements:**
 - **M12**: QA Dashboards with Tableau integration
-- **M13**: Data Lake integration for historical analysis
+- **M13**: Optional governed data connectors for historical analysis
 - **M14**: Multi-model comparison and A/B testing
 
 ---

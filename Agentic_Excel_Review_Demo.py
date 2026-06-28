@@ -11,7 +11,6 @@ This script runs the complete Excel review demo pipeline:
 - Generates visualizations and analysis
 """
 
-import subprocess
 import sys
 from pathlib import Path
 import pandas as pd
@@ -20,38 +19,6 @@ import matplotlib
 matplotlib.use("Agg")  # Use non-interactive backend
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
-from IPython.display import Image, display
-from io import BytesIO
-
-# ============================================================================
-# 0. PACKAGE INSTALLATION
-# ============================================================================
-
-
-def install_if_missing(package):
-    """Install package if not already installed."""
-    try:
-        __import__(package)
-        print(f"[OK] {package} already installed")
-    except ImportError:
-        print(f"[Installing] {package}...")
-        subprocess.check_call(
-            [sys.executable, "-m", "pip", "install", package, "--quiet"]
-        )
-        print(f"[OK] {package} installed successfully")
-
-
-# Install required packages
-required_packages = ["pandas", "matplotlib", "networkx", "openpyxl", "requests"]
-
-print("Checking and installing required packages...")
-print("=" * 60)
-
-for package in required_packages:
-    install_if_missing(package)
-
-print("=" * 60)
-print("[OK] All required packages are ready!\n")
 
 
 # ============================================================================

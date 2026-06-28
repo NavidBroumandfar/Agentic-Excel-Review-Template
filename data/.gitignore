@@ -4,6 +4,9 @@
 *.xls
 *.csv
 
+# Keep the public dummy workbook used by README and quick-start examples
+!Sample_Review_Workbook.xlsx
+
 # Ignore SOP documents
 docs/
 

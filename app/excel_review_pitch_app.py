@@ -154,7 +154,7 @@ elif page == "🔄 Workflow Today":
         {"Step": "4️⃣", "Who": "Reviewers", "What happens": "Prepare KPIs & emails"},
     ])
     
-    st.dataframe(process_steps, use_container_width=True, hide_index=True)
+    st.dataframe(process_steps, width="stretch", hide_index=True)
 
 # =============================================================================
 # PAGE 3: Pain Points
@@ -236,7 +236,7 @@ elif page == "🤖 AI Automation":
         {"Step": 5, "Component": "Log Manager", "What it does": "Audit logging"},
         {"Step": 6, "Component": "Orchestrator", "What it does": "Full pipeline execution"},
     ])
-    st.dataframe(agent_pipeline, use_container_width=True, hide_index=True)
+    st.dataframe(agent_pipeline, width="stretch", hide_index=True)
 
 # =============================================================================
 # PAGE 5: Before vs After
@@ -298,7 +298,7 @@ elif page == "🗓️ Roadmap":
     
     phases = [
         ("Phase 1", "✅ Completed", "Local prototype", "#2ecc71"),
-        ("Phase 2", "🔄 Pending", "Integrate with internal APIs", "#f39c12"),
+        ("Phase 2", "🔄 Pending", "Add optional governed connectors", "#f39c12"),
         ("Phase 3", "📋 Planned", "Pilot with review team", "#3498db"),
         ("Phase 4", "🔮 Future", "Industrialization", "#9b59b6"),
     ]
@@ -319,11 +319,11 @@ elif page == "🗓️ Roadmap":
     # Roadmap table
     roadmap = pd.DataFrame([
         {"Phase": "Phase 1", "Status": "✅ Completed", "Description": "Local prototype"},
-        {"Phase": "Phase 2", "Status": "🔄 Pending", "Description": "Integrate with internal APIs"},
+        {"Phase": "Phase 2", "Status": "🔄 Pending", "Description": "Add optional governed connectors"},
         {"Phase": "Phase 3", "Status": "📋 Planned", "Description": "Pilot with review team"},
         {"Phase": "Phase 4", "Status": "🔮 Future", "Description": "Industrialization"},
     ])
-    st.dataframe(roadmap, use_container_width=True, hide_index=True)
+    st.dataframe(roadmap, width="stretch", hide_index=True)
 
 # =============================================================================
 # PAGE 7: Demo
@@ -336,7 +336,7 @@ elif page == "🎮 Demo":
     
     with col1:
         st.markdown("### 🚀 Run Sample Pipeline")
-        if st.button("▶️ Run Pipeline Demo", type="primary", use_container_width=True):
+        if st.button("▶️ Run Pipeline Demo", type="primary", width="stretch"):
             with st.spinner("Running AI pipeline..."):
                 import time
                 progress_bar = st.progress(0)
@@ -351,7 +351,7 @@ elif page == "🎮 Demo":
     
     with col2:
         st.markdown("### 📊 View Sample Results")
-        if st.button("👁️ Show Sample Results", type="secondary", use_container_width=True):
+        if st.button("👁️ Show Sample Results", type="secondary", width="stretch"):
             sample_results = pd.DataFrame({
                 'Item': ['Record A', 'Record B', 'Record C', 'Record D'],
                 'Original_Status': ['Pending', 'Pending', 'Pending', 'Pending'],
@@ -364,7 +364,7 @@ elif page == "🎮 Demo":
                     'Potential issue detected'
                 ]
             })
-            st.dataframe(sample_results, use_container_width=True, hide_index=True)
+            st.dataframe(sample_results, width="stretch", hide_index=True)
             st.info("📝 This is mock data for demonstration purposes.")
 
 # =============================================================================
@@ -387,7 +387,7 @@ elif page == "✅ Conclusion":
     with col2:
         st.markdown("### 🚀 Next Steps")
         st.info("1️⃣ **Prototype completed** — Delivered")
-        st.warning("2️⃣ **Request API access** — For internal systems")
+        st.warning("2️⃣ **Define connector requirements** — For governed data sources")
         st.info("3️⃣ **Schedule pilot** — With review team")
         st.info("4️⃣ **Plan industrialization** — Full rollout")
     
@@ -419,4 +419,3 @@ elif page == "✅ Conclusion":
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Agentic Excel Review**")
 st.sidebar.markdown("Version 1.0 | 2025")
-

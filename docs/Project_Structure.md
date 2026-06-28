@@ -7,12 +7,24 @@ This project implements a modular AI automation system for Excel-based review pr
 ```
 Agentic_Excel_Review_Template/
 ├── src/
+│   ├── ai/
+│   │   ├── review_assistant.py    # M2: RAG + local LLM inference
+│   │   ├── correction_tracker.py  # M8: AI vs human comparison
+│   │   ├── publication_agent.py   # M9: publication draft generation
+│   │   └── orchestrator.py        # M10: pipeline orchestration
 │   ├── excel/
-│   │   └── excel_reader.py        # M1: Excel reader and sheet profiler
+│   │   ├── excel_reader.py        # M1: Excel reader and sheet profiler
+│   │   └── excel_writer.py        # M3: backup + new-sheet AI output writer
+│   ├── logging/
+│   │   └── log_manager.py         # M4: JSONL metrics aggregation
+│   ├── compliance/
+│   │   └── model_card_generator.py # M7: model card output
 │   ├── ui/
 │   │   └── excel_review_app.py    # M11: Streamlit UI for Excel Review
 │   └── utils/
 │       ├── config_loader.py        # Configuration management
+│       ├── taxonomy_manager.py     # M5: reason taxonomy management
+│       ├── sop_indexer.py          # M6: SOP document indexing
 │       └── lmstudio_chat.py       # LM Studio integration
 ├── docs/
 │   └── Project_Structure.md        # This file
@@ -52,9 +64,10 @@ Agentic_Excel_Review_Template/
   ```
 - **Compliance**: Read-only access only, all AI outputs are suggestions, no writes to validated Excel file
 
-## Future Modules (Planned)
-- M2: AI Review Assistant (RAG + LLM integration)
-- M3-M9: Additional processing and analysis modules
+## Extension Ideas
+- CI workflow for tests and linting
+- Smaller optional dependency groups for reader-only, UI, and RAG modes
+- Packaged CLI entry points instead of direct script execution
 
 ## Compliance Notes
 - All modules operate in assistive mode only

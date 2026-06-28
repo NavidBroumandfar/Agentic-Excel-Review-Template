@@ -29,7 +29,13 @@ if str(project_root) not in sys.path:
 from src.utils.config_loader import load_config, Config
 from src.excel.excel_reader import read_review_sheet
 from src.ai.review_assistant import ReviewAssistant
-from src.utils.sop_indexer import SOPIndexer
+
+
+def _load_sop_indexer_class():
+    """Import optional RAG dependencies only for the RAG pipeline step."""
+    from src.utils.sop_indexer import SOPIndexer
+
+    return SOPIndexer
 
 
 class ExcelReviewOrchestrator:
@@ -174,7 +180,8 @@ class ExcelReviewOrchestrator:
         # STEP 3: Build context (optional RAG)
         try:
             # Check if SOP indexer is available
-            sop_indexer = SOPIndexer(embeddings_dir="data/embeddings")
+            sop_indexer_class = _load_sop_indexer_class()
+            sop_indexer = sop_indexer_class(embeddings_dir="data/embeddings")
             self._log_step(
                 3,
                 "Build context (RAG)",

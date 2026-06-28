@@ -81,6 +81,7 @@ Thumbs.db
 # Generated diagrams from demo
 *.png
 !docs/*.png
+!docs/assets/*.png
 
 # Internal tracking (if you accidentally create these)
 *VERIFICATION*.md

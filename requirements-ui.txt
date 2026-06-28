@@ -1,0 +1,5 @@
+# Streamlit UI and local visual demo dependencies.
+# Install with requirements-core.txt unless using the aggregate requirements.txt.
+streamlit>=1.52.0
+matplotlib>=3.5
+graphviz>=0.20

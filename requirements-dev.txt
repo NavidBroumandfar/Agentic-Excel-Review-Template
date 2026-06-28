@@ -1,0 +1,6 @@
+# Developer verification dependencies.
+#
+# The current test suite uses the Python standard library unittest runner, so
+# no additional test runner is required.
+-r requirements-core.txt
+

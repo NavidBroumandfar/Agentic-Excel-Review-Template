@@ -38,8 +38,9 @@ def _ensure_out_dir(path: str | Path) -> Path:
 
 
 def _detect_header(df_raw: pd.DataFrame) -> int:
-    # Count non-empty per row
-    counts = df_raw.apply(lambda r: r.astype(str).str.strip().ne("").sum(), axis=1)
+    # Count non-empty cells per row while treating real NaN values as empty.
+    normalized = df_raw.where(pd.notna(df_raw), "")
+    counts = normalized.apply(lambda r: r.astype(str).str.strip().ne("").sum(), axis=1)
     # Choose the first row with the maximum non-empty count
     return int(counts.idxmax())
 
@@ -48,7 +49,7 @@ def _clean_df(df: pd.DataFrame) -> pd.DataFrame:
     # Drop fully empty columns
     df = df.dropna(axis=1, how="all")
     # Convert blank strings to NaN for uniformity
-    df = df.applymap(lambda x: (None if (pd.isna(x) or str(x).strip() == "") else x))
+    df = df.map(lambda x: (None if (pd.isna(x) or str(x).strip() == "") else x))
     # Drop fully empty rows
     df = df.dropna(axis=0, how="all")
     # Normalize column names

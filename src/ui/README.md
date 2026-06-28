@@ -25,6 +25,11 @@ This module provides a professional web-based interface for the Excel Review Age
 - **Roadmap**: Project phases and future development plans
 - **Technical Stack**: Technologies and tools used
 
+### Pitch Tab
+- **Visual Summary**: Public-facing walkthrough of the workflow and value proposition
+- **Before/After View**: Workload estimates and savings framing
+- **Roadmap View**: High-level implementation phases
+
 ## Running the UI
 
 ### Method 1: Using Shell Scripts (Recommended)
@@ -64,10 +69,12 @@ subprocess.run(["streamlit", "run", "src/ui/excel_review_app.py"])
    - Load a compatible model
    - Default URL: `http://localhost:1234/v1/chat/completions`
 
-3. **Dependencies**: Install required packages:
+3. **Dependencies**: Install core + UI packages:
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements-core.txt -r requirements-ui.txt
    ```
+
+   The RAG/vector stack in `requirements-rag.txt` is optional for launching the UI. Install `requirements.txt` when you want the full SOP retrieval demo.
 
 ## Configuration
 
@@ -111,6 +118,8 @@ Visit the "📖 Présentation" tab to:
 - Learn about the architecture
 - View the project roadmap
 - Switch between French and English
+
+Use the "Pitch" tab for a concise public-facing demo narrative.
 
 ## Features in Detail
 
@@ -207,12 +216,13 @@ src/ui/
 3. **LLM Integration**:
    - Context building for chat
    - Single-turn and multi-turn conversations
-   - RAG integration (optional)
+   - RAG integration (optional; UI import and launch do not require vector packages)
 
 4. **UI Tabs**:
    - Tab 1: Overview + AI Analysis
    - Tab 2: Chat Interface
    - Tab 3: Presentation
+   - Tab 4: Pitch
 
 ## Design Principles
 
