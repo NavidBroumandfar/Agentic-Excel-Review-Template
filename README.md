@@ -1,8 +1,17 @@
 # Agentic Excel Review Template
 
+[![Agentic Excel Review Template. How can a reviewer check a suggestion without overwriting the source?](docs/visuals/cover.svg)](https://github.com/NavidBroumandfar/Agentic-Excel-Review-Template/wiki)
+
 ![CI](https://github.com/NavidBroumandfar/Agentic-Excel-Review-Template/actions/workflows/ci.yml/badge.svg)
 
 A local-first template for adding AI-assisted review to Excel workflows. It reads synthetic or user-provided workbooks safely, produces `AI_*` suggestions in new outputs, supports deterministic offline demos, and can optionally use local LM Studio inference and local RAG over SOP-like documents.
+
+<picture>
+  <source media="(max-width: 760px)" srcset="docs/visuals/workflow-mobile.svg">
+  <img width="100%" src="docs/visuals/workflow.svg" alt="The read step preserves the input. The offline demo produces a CSV, while workbook writes use a separate backup path.">
+</picture>
+
+[Workbook reader](src/excel/excel_reader.py) · [Review logic](src/ai/orchestrator.py) · [Writer](src/excel/excel_writer.py)
 
 ## Author
 
